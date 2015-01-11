@@ -14,8 +14,7 @@ INFO  2015/01/04 15:01:38 run.go:57: Running goblog (goblog) in dev mode
 INFO  2015/01/04 15:01:38 harness.go:165: Listening on :9000
 ```
 
-`http://localhost:9000`으로 접속하면 아래와 같은 웹페이지가 나타난다.
-![revel-1](/images/revel-go-blog/revel-1.png)
+`http://localhost:9000`으로 접속하면 웹페이지가 나타난다.
 
 ## 2. "Hello", Revel
 
@@ -79,5 +78,4 @@ root url을 Home.Index로 연결시키기 위해 conf/routes 파일을 수정해
 GET     /                                       Home.Index
 ```
 
-웹서버를 재구동 시키고 `http://localhost:9000`으로 접속하면 다음과 같이 "Hello world!"를 볼 수 있다.
-![helloworld](/images/revel-go-blog/helloworld.png)
+웹서버를 재구동 시키고 `http://localhost:9000`으로 접속하면 웹페이지에서 "Hello world!"를 볼 수 있다.
