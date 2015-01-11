@@ -5,9 +5,18 @@
 Revel 프로젝트에서는 [revel용 Heroku 빌드팩](https://github.com/revel/heroku-buildpack-go-revel/blob/master/README.md)을 제공한다. 
 revel용 Heroku 빌드팩을 활용하여 Heroku에 배포를 해 보자.
 
+## Prerequisite
+
+heroku에 배포하기 위해서는 먼저 heroku toolbelt가 설치되어 있어야 한다.
+https://toolbelt.heroku.com/ 에 접속하여 heroku toolbelt를 설치하자.
+
 ## Setup
 
-1. Create .godir
+1. heroku 배포용 브런치 생성   
+  ```
+  $ git checkout -b heroku-deploy
+  ```
+2. .godir 파일 생성   
   ```
   $ echo goblog > .godir
   
@@ -16,33 +25,33 @@ revel용 Heroku 빌드팩을 활용하여 Heroku에 배포를 해 보자.
   $ git commit .godir -m 'add .godir'
   ...
   ```
-2. Remove `routes/` in .gitignore file
+3. .gitignore 파일에서 `routes/`제거
   - .gitignore file   
   ```
   test-results/
   tmp/
   ```
-3. Add routes.go file
+4. routes.go 파일을 git에 추가
   ```
   $ git add app/routes/routes.go
   
   $ $ git commit -a -m 'Add routes.go file'
   ...
   ```
-4. Create heroku app
+>   revel 프로젝트에서는 `routes/` 디렉토리를 git으로 관리하지 않는다. 웹 어플리케이션 구동시 conf/routes 파일에 정의된 라우트 정보를 기반으로 routes.go 파일을 generate 하고 실제 런타임에서는 routes.go 파일에 정의된 대로 라우팅을 한다.   
+  하지만 heroku 빌드팩으로 배포할때는 routes.go 파일 생성 과정을 거치지 않고 바로 빌드를 한다. 그래서 routes.go 파일을 git에 포함시켜주어야 정상적으로 빌드가 된다.
+
+5. heroku app 생성   
   ```
   $ heroku create -b https://github.com/revel/heroku-buildpack-go-revel.git
-  Creating fierce-citadel-7377... done, stack is cedar-14
-  BUILDPACK_URL=https://github.com/revel/heroku-buildpack-go-revel.git
-  https://fierce-citadel-7377.herokuapp.com/ | https://git.heroku.com/fierce-citadel-7377.git
+  ...
   Git remote heroku added
   ...
   ```
-  
-5. Create database
+6. 데이터베이스 생성
   ```
   $ heroku addons:add heroku-postgresql:hobby-dev
-  Adding heroku-postgresql:hobby-dev on fierce-citadel-7377... done, v7 (free)
+  ...
   Attached as HEROKU_POSTGRESQL_GRAY_URL
   Database has been created and is available
    ! This database is empty. If upgrading, you can transfer
@@ -52,7 +61,7 @@ revel용 Heroku 빌드팩을 활용하여 Heroku에 배포를 해 보자.
   $ heroku config | grep HEROKU_POSTGRESQL
   HEROKU_POSTGRESQL_GRAY_URL: [YOUR_DATABASE_CONNECTION_URL]
   ```
-6. Set production database settings in app.conf file
+6. app.conf 파일에 production용 데이터베이스 설정 정보 추가
   - conf/app.conf
   ```
   [prod]
@@ -64,7 +73,6 @@ revel용 Heroku 빌드팩을 활용하여 Heroku에 배포를 해 보자.
   ```
 
 Complete!
-  
   
 
 ## Deploy
