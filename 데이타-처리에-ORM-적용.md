@@ -217,3 +217,6 @@ func (c Comment) Destroy(postId, id int) revel.Result {
 ```
 
 gorm의 자세한 사용방법은 [gorm의 README 문서](https://github.com/jinzhu/gorm)를 참고한다.
+
+> PREV: [[리팩토링]]   
+> NEXT: [[로그인 및 보안]]
