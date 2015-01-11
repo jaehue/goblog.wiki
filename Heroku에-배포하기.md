@@ -61,7 +61,7 @@ https://toolbelt.heroku.com/ 에 접속하여 heroku toolbelt를 설치하자.
   $ heroku config | grep HEROKU_POSTGRESQL
   HEROKU_POSTGRESQL_GRAY_URL: [YOUR_DATABASE_CONNECTION_URL]
   ```
-6. app.conf 파일에 production용 데이터베이스 설정 정보 추가
+7. app.conf 파일에 production용 데이터베이스 설정 정보 추가
   - conf/app.conf
   ```
   [prod]
@@ -70,6 +70,10 @@ https://toolbelt.heroku.com/ 에 접속하여 heroku toolbelt를 설치하자.
   db.driver = postgres
   db.spec   = ${HEROKU_POSTGRESQL_GRAY_URL}
   ...
+  ```
+8. app.conf 파일 변경사항을 git에 반영
+  ```
+  $ git commit conf/app.conf -m 'set production database'
   ```
 
 Complete!
