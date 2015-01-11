@@ -102,3 +102,5 @@ remote:        Installing Virtualenv... done
 remote:        Installing Mercurial... done
 ...
 ```
+
+> PREV: [[로그인 및 보안]]
