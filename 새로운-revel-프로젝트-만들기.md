@@ -1,6 +1,7 @@
 ## 1. revel 설치하기
 
 먼저 [revel 공식 웹싸이트 tutorial 페이지](http://revel.github.io/tutorial/gettingstarted.html)를 참고하여 revel을 설치한다.
+
 설치 완료후 `revel` 도구가 정상적으로 동작하는지 확인해보자.
 
 ```
