@@ -71,7 +71,7 @@ https://toolbelt.heroku.com/ 에 접속하여 heroku toolbelt를 설치하자.
   db.spec   = ${HEROKU_POSTGRESQL_GRAY_URL}
   ...
   ```
-8. app.conf 파일 변경사항을 git에 반영
+8. app.conf 파일 변경사항을 git에 반영   
   ```
   $ git commit conf/app.conf -m 'set production database'
   ```
