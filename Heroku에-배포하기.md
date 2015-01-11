@@ -78,7 +78,11 @@ Complete!
 ## Deploy
 
 ```
-$ git push heroku master
+$ git checkout heroku-deploy
+
+$ git merge master
+
+$ git push heroku heroku-deploy:master
 Counting objects: 350, done.
 Delta compression using up to 8 threads.
 Compressing objects: 100% (334/334), done.
