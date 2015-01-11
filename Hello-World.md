@@ -80,5 +80,5 @@ GET     /                                       Home.Index
 
 웹서버를 재구동 시키고 `http://localhost:9000`으로 접속하면 웹페이지에서 "Hello world!"를 볼 수 있다.
 
-> PREV: [[Hello world]]
+> PREV: [[Hello world]]   
 > NEXT: [[포스트 기능 만들기]]
