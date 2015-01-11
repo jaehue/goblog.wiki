@@ -53,3 +53,5 @@ db.import = github.com/mattn/go-sqlite3
 db.driver = sqlite3
 db.spec   = :memory:
 ```
+
+> NEXT: [[Hello World]]
