@@ -40,7 +40,7 @@ func (c Home) Index() revel.Result {
 
 ### Home Index 뷰 생성
 
-app/views 디렉토리에 Index.html 파일을 생성하고 다음과 같이 코드를 작성한다.
+~~app/views~~ Home/views 디렉토리에 Index.html 파일을 생성하고 다음과 같이 코드를 작성한다.
 
 ```
 {{set . "title" "Home"}}
